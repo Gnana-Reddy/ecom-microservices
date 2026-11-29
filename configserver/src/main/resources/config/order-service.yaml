@@ -29,7 +29,15 @@ eureka:
     register-with-eureka: true
     fetch-registry: true
 
-
+logging:
+  level:
+    root: info
+  file:
+    name: logs/${spring.application.name}.log
+  logback:
+    rollingpolicy:
+      max-file-size: 5MB
+      max-history: 7
 
 app:
   message: "Hello Order"
