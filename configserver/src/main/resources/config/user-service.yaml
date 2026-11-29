@@ -23,3 +23,14 @@ eureka:
       defaultZone: http://localhost:8761/eureka
   register-with-eureka: true
   fetch-registry: true
+
+logging:
+  level:
+    root: info
+    com.ecommerce.user: trace
+  file:
+    name: logs/${spring.application.name}.log
+  logback:
+    rollingpolicy:
+      max-file-size: 5MB
+      max-history: 7

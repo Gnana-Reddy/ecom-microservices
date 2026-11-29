@@ -7,6 +7,8 @@ import com.ecommerce.user.models.Address;
 import com.ecommerce.user.models.User;
 import com.ecommerce.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,6 +19,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class UserService {
 
+    private static final Logger logger = LoggerFactory.getLogger(UserService.class);
     private final UserRepository userRepository;
 
     public List<UserResponse> fetchAllUsers(){
@@ -26,6 +29,14 @@ public class UserService {
     }
 
     public Optional<UserResponse> fetchUser(String id){
+
+        logger.info("Request received for userId: {}",id);
+        logger.trace("This is TRACE LEVEL LOG");
+        logger.debug("This is DEBUG LEVEL LOG");
+        logger.warn("This is WARN LEVEL LOG");
+        logger.error("This is ERROR LEVEL LOG");
+
+
         return userRepository.findById(id).map(this :: mapToUserResponse);
     }
 

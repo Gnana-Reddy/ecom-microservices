@@ -9,6 +9,7 @@ import com.ecommerce.order.dto.UserResponse;
 import com.ecommerce.order.models.CartItem;
 import com.ecommerce.order.repositories.CartItemRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -17,6 +18,7 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class CartService {
 
     private final CartItemRepository cartItemRepo;
@@ -25,6 +27,12 @@ public class CartService {
 
     public boolean addToCart(String userId, CartItemRequest request){
 
+
+        log.info("Cart request received for userId: {}",userId);
+        log.trace("This is TRACE LEVEL LOG");
+        log.debug("This is DEBUG LEVEL LOG");
+        log.warn("This is WARN LEVEL LOG");
+        log.error("This is ERROR LEVEL LOG");
 
         ProductResponse productResponse = productServiceClient.getProductDetails(request.getProductId());
         if(productResponse == null || productResponse.getStockQuantity() < request.getQuantity()){

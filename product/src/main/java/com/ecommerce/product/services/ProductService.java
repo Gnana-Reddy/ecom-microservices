@@ -5,6 +5,7 @@ import com.ecommerce.product.dto.ProductResponse;
 import com.ecommerce.product.models.Product;
 import com.ecommerce.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,6 +14,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ProductService {
 
     private final ProductRepository productRepository;
@@ -26,6 +28,13 @@ public class ProductService {
     }
 
     public Optional<ProductResponse> getProduct(String productId){
+
+        log.info("Request received for productId: {}",productId);
+        log.trace("This is TRACE LEVEL LOG");
+        log.debug("This is DEBUG LEVEL LOG");
+        log.warn("This is WARN LEVEL LOG");
+        log.error("This is ERROR LEVEL LOG");
+
         return productRepository.findByIdAndActiveTrue(productId)
                 .map(this::mapToProductResponse);
     }
