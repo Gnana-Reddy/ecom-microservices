@@ -1,0 +1,11 @@
+# IntelliJ IDEA files
+.idea/
+
+# Ignore all nested .idea folders
+**/.idea/
+
+# Ignore application data folders
+.data/
+
+# Ignore all nested .data folders
+**/.data/
