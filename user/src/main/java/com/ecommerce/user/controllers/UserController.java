@@ -1,5 +1,6 @@
 package com.ecommerce.user.controllers;
 
+import ch.qos.logback.core.net.SyslogOutputStream;
 import com.ecommerce.user.dto.UserRequest;
 import com.ecommerce.user.dto.UserResponse;
 import com.ecommerce.user.services.UserService;
@@ -24,6 +25,8 @@ public class UserController {
 
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUser(@PathVariable String id){
+
+        System.out.println("RECEIVED REQUEST");
 
         return userService.fetchUser(id)
                 .map(ResponseEntity::ok)
