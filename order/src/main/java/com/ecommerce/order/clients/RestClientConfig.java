@@ -55,17 +55,3 @@ public class RestClientConfig {
         });
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-

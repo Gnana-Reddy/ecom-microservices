@@ -27,7 +27,7 @@ public class CartController {
 
 
         if(!cartService.addToCart(userId,request)){
-            return ResponseEntity.badRequest().body("Quantity is not enough or User is not found or Product is not found");
+            return ResponseEntity.badRequest().body("Request is not processed");
         }
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
