@@ -8,6 +8,7 @@ import com.ecommerce.order.dto.ProductResponse;
 import com.ecommerce.order.dto.UserResponse;
 import com.ecommerce.order.models.CartItem;
 import com.ecommerce.order.repositories.CartItemRepository;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -25,6 +26,7 @@ public class CartService {
     private final ProductServiceClient productServiceClient;
     private final UserServiceClient userServiceClient;
 
+    @CircuitBreaker(name = "productService",fallbackMethod = "addToCartFallBack")
     public boolean addToCart(String userId, CartItemRequest request){
 
 
@@ -59,6 +61,12 @@ public class CartService {
             cartItemRepo.save(item);
         }
         return true;
+    }
+
+    public boolean addToCartFallBack(String userId, CartItemRequest request,Exception exception){
+
+        exception.printStackTrace();
+        return false;
     }
 
     public boolean deleteFromCart(String userId, String productId) {
