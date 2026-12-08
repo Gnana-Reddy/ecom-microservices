@@ -9,6 +9,7 @@ import com.ecommerce.order.dto.UserResponse;
 import com.ecommerce.order.models.CartItem;
 import com.ecommerce.order.repositories.CartItemRepository;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -25,16 +26,18 @@ public class CartService {
     private final CartItemRepository cartItemRepo;
     private final ProductServiceClient productServiceClient;
     private final UserServiceClient userServiceClient;
-
-    @CircuitBreaker(name = "productService",fallbackMethod = "addToCartFallBack")
-    public boolean addToCart(String userId, CartItemRequest request){
-
+    int attempt = 0;
+//    @CircuitBreaker(name = "productService",fallbackMethod = "addToCartFallBack")
+@Retry(name = "retryBreaker",fallbackMethod = "addToCartFallBack")
+public boolean addToCart(String userId, CartItemRequest request){
 
         log.info("Cart request received for userId: {}",userId);
         log.trace("This is TRACE LEVEL LOG");
         log.debug("This is DEBUG LEVEL LOG");
         log.warn("This is WARN LEVEL LOG");
         log.error("This is ERROR LEVEL LOG");
+
+    System.out.println("ATTEMPT COUNT :" + ++attempt);
 
         ProductResponse productResponse = productServiceClient.getProductDetails(request.getProductId());
         if(productResponse == null || productResponse.getStockQuantity() < request.getQuantity()){
