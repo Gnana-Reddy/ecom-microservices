@@ -67,7 +67,12 @@ resilience4j:
       retryBreaker:
         maxAttempts: 3
         waitDuration: 500ms
-
+  ratelimiter:
+    instances:
+      rateBreaker:
+        timeout-duration: 0
+        limit-refresh-period: 4s
+        limit-for-period: 2
 
 app:
   message: "Hello Order"
