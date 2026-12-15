@@ -4,10 +4,11 @@ spring:
   profiles:
     active: native
   rabbitmq:
-    host: localhost
-    port: 5672
-    username: guest
-    password: guest
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual_host: ${RABBITMQ_VHOST:guest}
   cloud:
     config:
       server:
