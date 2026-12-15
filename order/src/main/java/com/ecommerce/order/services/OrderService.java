@@ -1,5 +1,6 @@
 package com.ecommerce.order.services;
 
+import com.ecommerce.order.dto.OrderCreatedEvent;
 import com.ecommerce.order.dto.OrderItemDTO;
 import com.ecommerce.order.dto.OrderResponse;
 import com.ecommerce.order.models.*;
@@ -75,10 +76,29 @@ public class OrderService {
         //clear cart items
         cartService.clearCart(userId);
 
-        rabbitTemplate.convertAndSend(exchangeName,routingKey,
-                Map.of("orderId",savedOrder.getId(),"status","CREATED"));
+        //Publish order created event
+        OrderCreatedEvent event = new OrderCreatedEvent(
+                savedOrder.getId(),
+                savedOrder.getUserId(),
+                savedOrder.getStatus(),
+                mapToOrderItemDTO(savedOrder.getItems()),
+                savedOrder.getTotalAmount(),
+                savedOrder.getCreatedAt()
+        );
+        rabbitTemplate.convertAndSend(exchangeName,routingKey,event);
 
         return Optional.of(mapToOrderResponse(savedOrder));
+    }
+
+    public List<OrderItemDTO> mapToOrderItemDTO(List<OrderItem> items){
+        return items.stream().
+                map(item->new OrderItemDTO(
+                        item.getId(),
+                        item.getProductId(),
+                        item.getQuantity(),
+                        item.getPrice(),
+                        item.getPrice().multiply(new BigDecimal(item.getQuantity()))
+                )).toList();
     }
 
     private OrderResponse mapToOrderResponse(Order order){
