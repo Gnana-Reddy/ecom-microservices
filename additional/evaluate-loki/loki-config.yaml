@@ -50,5 +50,11 @@ ruler_storage:
     secret_access_key: supersecret
     bucket_lookup_type: path
 
+limits_config:
+  retention_period: 48h
+
 compactor:
   working_directory: /tmp/compactor
+  retention_enabled: true
+  retention_delete_delay: 2h
+  delete_request_store: s3
