@@ -10,4 +10,4 @@
 # Ignore all nested .data folders
 **/.data/
 
-logs
+/logs/
