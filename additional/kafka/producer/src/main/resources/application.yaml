@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: producer
+  kafka:
+    producer:
+      bootstrap-server: 9092
